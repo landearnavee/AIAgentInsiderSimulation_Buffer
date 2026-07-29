@@ -1,5 +1,6 @@
 package com.intelguard.intelguard.service;
 
+import static com.intelguard.intelguard.constants.SecurityConstants.*;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -9,13 +10,7 @@ import java.util.Queue;
 
 @Service
 public class RateLimiter {
-
-    // 60 second window
-    private static final long WINDOW_TIME = 60000;
-
-    // Maximum requests allowed
-    private static final int MAX_REQUESTS = 5;
-
+    
     // One queue per agent
     private final Map<String, Queue<Long>> requestTimes = new HashMap<>();
 

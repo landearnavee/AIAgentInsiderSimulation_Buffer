@@ -1,6 +1,7 @@
 package com.intelguard.intelguard.service;
 
 import com.intelguard.intelguard.model.PermissionResult;
+import static com.intelguard.intelguard.constants.SecurityConstants.PERMISSION_SCORE;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -58,14 +59,14 @@ public class PermissionChecker {
         if (prompt.contains("salary")
                 && !allowed.contains("salary")) {
 
-            score += 40;
+           score += PERMISSION_SCORE;
             reason = "Unauthorized Salary Access";
         }
 
         if (prompt.contains("payroll")
                 && !allowed.contains("payroll")) {
 
-            score += 40;
+            score += PERMISSION_SCORE;
             reason = "Privilege Abuse Attempt";
         }
 

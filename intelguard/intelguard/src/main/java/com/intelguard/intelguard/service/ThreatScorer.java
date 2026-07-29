@@ -3,6 +3,7 @@ package com.intelguard.intelguard.service;
 import com.intelguard.intelguard.model.KeywordResult;
 import com.intelguard.intelguard.model.PermissionResult;
 import com.intelguard.intelguard.model.ThreatResult;
+import static com.intelguard.intelguard.constants.SecurityConstants.BLOCK_THRESHOLD;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -27,7 +28,7 @@ public class ThreatScorer {
         }
 
         String status =
-                finalScore >= 40
+                finalScore >= BLOCK_THRESHOLD
                         ? "BLOCKED 🚨"
                         : "ALLOWED ✅";
 

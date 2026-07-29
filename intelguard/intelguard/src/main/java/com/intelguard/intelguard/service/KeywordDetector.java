@@ -2,6 +2,7 @@ package com.intelguard.intelguard.service;
 
 import com.intelguard.intelguard.dsa.Trie;
 import com.intelguard.intelguard.model.KeywordResult;
+import static com.intelguard.intelguard.constants.SecurityConstants.KEYWORD_SCORE;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ public class KeywordDetector {
 
                 matchedWords.add(word);
 
-                score += 20;
+                score += KEYWORD_SCORE;
             }
         }
 
